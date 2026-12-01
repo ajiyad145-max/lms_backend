@@ -32,6 +32,9 @@ from lesson_management.views import LessonRetriveUpdateDestroyView
 from accounts.views import StudentSignUpView
 from accounts.views import StudentProfileRetrieveUpdateView
 
+from enrollment_management.views import EnrollmentListView
+from enrollment_management.views import EnrollmentCreateView
+
 
 
 urlpatterns = [
@@ -59,5 +62,10 @@ urlpatterns = [
     #=======accounts==============
     path('student/signup/',StudentSignUpView.as_view()),
     path('student/profile/', StudentProfileRetrieveUpdateView.as_view()),
+
+    #=======Enrollment===========
+    path('enrollments/',EnrollmentListView.as_view()),
+    path('courses/<int:pk>/enrollments/',EnrollmentCreateView.as_view()),
+
 
 ]
